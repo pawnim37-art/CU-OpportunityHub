@@ -1,0 +1,32 @@
+# CU OpportunityHub v2 — Python Requirements
+# Install with: pip install -r requirements.txt
+
+# Web framework
+flask==3.0.3
+
+# Cross-Origin Resource Sharing (allows frontend to call backend)
+flask-cors==4.0.1
+
+# Google Gemini AI SDK
+google-generativeai==0.7.2
+
+# Required by google-generativeai
+google-ai-generativelanguage==0.6.6
+google-api-core==2.19.1
+google-auth==2.32.0
+proto-plus==1.24.0
+protobuf==4.25.4
+
+# Required by Flask
+werkzeug==3.0.3
+click==8.1.7
+itsdangerous==2.2.0
+jinja2==3.1.4
+markupsafe==2.1.5
+
+# HTTP requests (used internally by google SDK)
+requests==2.32.3
+urllib3==2.2.2
+certifi==2024.7.4
+charset-normalizer==3.3.2
+idna==3.7

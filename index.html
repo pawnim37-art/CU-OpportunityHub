@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CU OpportunityHub — Chandigarh University</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ══════ NOTIFICATION PANEL ══════ -->
+<div class="notif-backdrop" id="notifBackdrop" onclick="closeNotif()"></div>
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-head">
+    <span class="notif-title">🔔 Notifications <span class="nbadge" id="nBadge">3</span></span>
+    <div>
+      <button onclick="markAllRead()">Mark all read</button>
+      <button onclick="closeNotif()">✕</button>
+    </div>
+  </div>
+  <div class="notif-body" id="notifBody">
+    <div class="notif-item unread" data-nid="n1">
+      <div class="ni-dot red"></div>
+      <div class="ni-content">
+        <strong>⚠️ Google SWE Intern — Closes Apr 5!</strong>
+        <p>Only a few weeks left. Apply now before it closes.</p>
+        <span class="ni-time">2 hours ago</span>
+      </div>
+      <button onclick="dismissNotif('n1')">✕</button>
+    </div>
+    <div class="notif-item unread" data-nid="n2">
+      <div class="ni-dot amber"></div>
+      <div class="ni-content">
+        <strong>⚡ Smart India Hackathon 2026 — Registrations Open</strong>
+        <p>₹10 Lakh prize pool. Teams of 6. Deadline Apr 20.</p>
+        <span class="ni-time">5 hours ago</span>
+      </div>
+      <button onclick="dismissNotif('n2')">✕</button>
+    </div>
+    <div class="notif-item unread" data-nid="n3">
+      <div class="ni-dot green"></div>
+      <div class="ni-content">
+        <strong>🎓 New: IBM Data Science Intern Added</strong>
+        <p>₹65,000/mo · Pune/Remote · Deadline Apr 28</p>
+        <span class="ni-time">1 day ago</span>
+      </div>
+      <button onclick="dismissNotif('n3')">✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ NAVBAR ══════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="brand-box">CU</div>
+      <div class="brand-text">
+        <strong>OpportunityHub</strong>
+        <span>Chandigarh University</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#internships">Internships</a></li>
+      <li><a href="#hackathons">Hackathons</a></li>
+      <li><a href="#events">Tech Events</a></li>
+      <li><a href="#tracker">Deadlines</a></li>
+      <li><a href="#saved">Saved</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="bell-btn" onclick="toggleNotif()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="bell-badge" id="bellBadge">3</span>
+      </button>
+      <button class="ai-btn" onclick="openAI()">🤖 AI Advisor</button>
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="cu.jpg" alt="Chandigarh University" id="heroImg"
+         onerror="this.style.display='none'"/>
+    <div class="hero-dim"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="live-dot"></span> Live · Chandigarh University Portal
+      </div>
+      <h1>
+       Never Miss<br/>
+        <span class="text-outline">Your Next</span><br/>
+        Opportunity
+      </h1>
+      <p>India's most complete student portal — internships, hackathons, tech events and AI career advice for CU students.</p>
+      <div class="hero-btns">
+        <a href="#internships" class="btn-gold">Explore Opportunities</a>
+        <a href="#tracker" class="btn-border">View Deadlines</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="countdown-stack">
+
+        <div class="cd-card urgent">
+          <div class="cd-top">
+            <span class="cd-tag red-tag">⚠️ Urgent</span>
+            <span class="cd-org">Google</span>
+          </div>
+          <div class="cd-name">SWE Internship</div>
+          <div class="cd-timer">
+            <div class="cd-unit"><span id="g-d" class="cd-num">00</span><span class="cd-lbl">Days</span></div>
+            <div class="cd-unit"><span id="g-h" class="cd-num">00</span><span class="cd-lbl">Hrs</span></div>
+            <div class="cd-unit"><span id="g-m" class="cd-num">00</span><span class="cd-lbl">Min</span></div>
+            <div class="cd-unit"><span id="g-s" class="cd-num">00</span><span class="cd-lbl">Sec</span></div>
+          </div>
+          <div class="cd-deadline">Deadline: Apr 5, 2026</div>
+        </div>
+
+        <div class="cd-card">
+          <div class="cd-top">
+            <span class="cd-tag amber-tag">⚡ Hackathon</span>
+            <span class="cd-org">Govt. of India</span>
+          </div>
+          <div class="cd-name">Smart India Hackathon 2026</div>
+          <div class="cd-timer">
+            <div class="cd-unit"><span id="s-d" class="cd-num">00</span><span class="cd-lbl">Days</span></div>
+            <div class="cd-unit"><span id="s-h" class="cd-num">00</span><span class="cd-lbl">Hrs</span></div>
+            <div class="cd-unit"><span id="s-m" class="cd-num">00</span><span class="cd-lbl">Min</span></div>
+            <div class="cd-unit"><span id="s-s" class="cd-num">00</span><span class="cd-lbl">Sec</span></div>
+          </div>
+          <div class="cd-deadline">Deadline: Apr 20, 2026 · ₹10L Prize</div>
+        </div>
+
+        <div class="cd-card">
+          <div class="cd-top">
+            <span class="cd-tag blue-tag">📅 Event</span>
+            <span class="cd-org">CU Campus</span>
+          </div>
+          <div class="cd-name">Google Cloud Study Jam</div>
+          <div class="cd-timer">
+            <div class="cd-unit"><span id="c-d" class="cd-num">00</span><span class="cd-lbl">Days</span></div>
+            <div class="cd-unit"><span id="c-h" class="cd-num">00</span><span class="cd-lbl">Hrs</span></div>
+            <div class="cd-unit"><span id="c-m" class="cd-num">00</span><span class="cd-lbl">Min</span></div>
+            <div class="cd-unit"><span id="c-s" class="cd-num">00</span><span class="cd-lbl">Sec</span></div>
+          </div>
+          <div class="cd-deadline">Apr 28, 2026 · Free Entry</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><strong id="cnt1">248</strong><span>Internships</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><strong id="cnt2">36</strong><span>Hackathons</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><strong id="cnt3">94</strong><span>Tech Events</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><strong>₹50L+</strong><span>Prize Pool</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><strong>98%</strong><span>CU Placement</span></div>
+  </div>
+</section>
+
+<!-- ══════ SEARCH ══════ -->
+<div class="search-bar-wrap">
+  <div class="search-bar">
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"/></svg>
+    <input type="text" id="searchInput" placeholder="Search internships, hackathons, events..." oninput="runSearch()"/>
+    <select id="filterType" onchange="runSearch()">
+      <option value="all">All Types</option>
+      <option value="internship">Internships</option>
+      <option value="hackathon">Hackathons</option>
+      <option value="event">Events</option>
+    </select>
+    <select id="filterDomain" onchange="runSearch()">
+      <option value="all">All Domains</option>
+      <option value="tech">Tech / CS</option>
+      <option value="ai">AI / ML</option>
+      <option value="design">Design</option>
+      <option value="finance">Finance</option>
+    </select>
+    <button onclick="runSearch()" class="search-go-btn">Search</button>
+  </div>
+</div>
+
+<!-- ══════ DEADLINE TRACKER ══════ -->
+<section class="section" id="tracker">
+  <div class="container">
+    <div class="sec-top">
+      <div>
+        <div class="sec-tag">⏱️ Deadline Tracker</div>
+        <h2>All Deadlines <span class="gold">at a Glance</span></h2>
+        <p>Live countdowns for every opportunity. Never miss a deadline.</p>
+      </div>
+      <button class="add-btn" onclick="openAddModal()">+ Add Custom Deadline</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="dl-table">
+        <thead>
+          <tr>
+            <th>Opportunity</th>
+            <th>Company</th>
+            <th>Type</th>
+            <th>Reward</th>
+            <th>Deadline</th>
+            <th>Time Left</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="trackerTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Add Deadline Modal -->
+<div class="modal-backdrop" id="addModalBg" onclick="closeAddModal()"></div>
+<div class="modal-box" id="addModalBox">
+  <div class="modal-head">
+    <h3>Add Custom Deadline</h3>
+    <button onclick="closeAddModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <input type="text"  id="dlTitle" placeholder="Opportunity Title *"/>
+    <input type="text"  id="dlOrg"   placeholder="Company / Organizer *"/>
+    <select id="dlType">
+      <option value="">Select Type *</option>
+      <option value="internship">Internship</option>
+      <option value="hackathon">Hackathon</option>
+      <option value="event">Tech Event</option>
+    </select>
+    <input type="text"  id="dlReward" placeholder="Stipend / Prize (e.g. ₹80,000/mo)"/>
+    <input type="date"  id="dlDate"/>
+    <button class="btn-gold full-btn" onclick="addDeadline()">Add to Tracker</button>
+  </div>
+</div>
+
+<!-- ══════ INTERNSHIPS ══════ -->
+<section class="section bg2" id="internships">
+  <div class="container">
+    <div class="sec-top">
+      <div>
+        <div class="sec-tag">💼 Internships</div>
+        <h2>Top <span class="gold">Internship</span> Opportunities</h2>
+        <p>Curated from Google, Microsoft, Amazon and 200+ companies hiring CU students.</p>
+      </div>
+      <div class="filter-btns" id="internFilter">
+        <button class="fbtn active" onclick="filterCards('internship','all',this)">All</button>
+        <button class="fbtn" onclick="filterCards('internship','tech',this)">Tech</button>
+        <button class="fbtn" onclick="filterCards('internship','ai',this)">AI / ML</button>
+        <button class="fbtn" onclick="filterCards('internship','design',this)">Design</button>
+        <button class="fbtn" onclick="filterCards('internship','finance',this)">Finance</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="internGrid">
+
+      <div class="opp-card" data-type="internship" data-domain="tech" data-id="i1">
+        <div class="card-head">
+          <div class="co-logo" style="background:#4285F4">G</div>
+          <div>
+            <div class="co-name">Google</div>
+            <span class="type-tag intern-tag">Internship</span>
+          </div>
+          <button class="save-btn" onclick="toggleSave(this,'i1','Google — SWE Intern')">🔖</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1573167507387-6b4b98cb7c13?w=400&q=70" class="card-img" alt="Google" loading="lazy"/>
+        <div class="card-body">
+          <h3>Software Engineering Intern</h3>
+          <div class="card-tags">
+            <span class="ctag gold-tag">Tech/CS</span>
+            <span class="ctag">Python</span>
+            <span class="ctag">DSA</span>
+            <span class="ctag">Cloud</span>
+          </div>
+          <div class="card-info">
+            <span>📍 Bangalore/Remote</span>
+            <span>⏳ 3 months</span>
+            <span>💰 ₹80,000/mo</span>
+          </div>
+          <div class="card-footer">
+            <span class="dl-pill red-pill">Apr 5 · <span class="dl-live" id="dp-i1"></span></span>
+            <button class="apply-btn" onclick="openApply('Google SWE Intern')">Apply →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="opp-card" data-type="internship" data-domain="ai" data-id="i2">
+        <div class="card-head">
+          <div class="co-logo" style="background:#FF6900">M</div>
+          <div>
+            <div class="co-name">Microsoft</div>
+            <span class="type-tag intern-tag">Internship</span>
+          </div>
+          <button class="save-btn" onclick="toggleSave(this,'i2','Microsoft — AI Research Intern')">🔖</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=400&q=70" class="card-img" alt="Microsoft" loading="lazy"/>
+        <div class="card-body">
+          <h3>AI Research Intern</h3>
+          <div class="card-tags">
+            <span class="ctag indigo-tag">AI/ML</span>
+            <span class="ctag">PyTorch</span>
+            <span class="ctag">NLP</span>
+            <span class="ctag">LLMs</span>
+          </div>
+          <div class="card-info">
+            <span>📍 Hyderabad</span>
+            <span>⏳ 6 months</span>
+            <span>💰 ₹1,00,000/mo</span>
+          </div>
+          <div class="card-footer">
+            <span class="dl-pill amber-pill">Apr 20 · <span class="dl-live" id="dp-i2"></span></span>
+            <button class="apply-btn" onclick="openApply('Microsoft AI Research Intern')">Apply →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="opp-card" data-type="internship" data-domain="tech" data-id="i3">
+        <div class="card-head">
+          <div class="co-logo" style="background:#FF9900">A</div>
+          <div>
+            <div class="co-name">Amazon</div>
+            <span class="type-tag intern-tag">Internship</span>
+          </div>
+          <button class="save-btn" onclick="toggleSave(this,'i3','Amazon — SDE Intern AWS')">🔖</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=70" class="card-img" alt="Amazon" loading="lazy"/>
+        <div class="card-body">
+          <h3>SDE Intern — AWS</h3>
+          <div class="card-tags">
+            <span class="ctag gold-tag">Tech/CS</span>
+            <span class="ctag">Java</span>
+            <span class="ctag">AWS</span>
+          </div>
+          <div class="card-info">
+            <span>📍 Chennai/Pune</span>
+            <span>⏳ 5 months</span>
+            <span>💰 ₹90,000/mo</span>
+          </div>
+          <div class="card-footer">
+            <span class="dl-pill amber-pill">May 1 · <span class="dl-live" id="dp-i3"></span></span>
+            <button class="apply-btn" onclick="openApply('Amazon SDE Intern')">Apply →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="opp-card" data-type="internship" data-domain="design" data-id="i4">
+        <div class="card-head">
+          <div class="co-logo" style="background:#0055FF">M</div>
+          <div>
+            <div class="co-name">Meta</div>
+            <span class="type-tag intern-tag">Internship</span>
+          </div>
+          <button class="save-btn" onclick="toggleSave(this,'i4','Meta — Product Design Intern')">🔖</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&q=70" class="card-img" alt="Meta" loading="lazy"/>
+        <div class="card-body">
+          <h3>Product Design Intern</h3>
+          <div class="card-tags">
+            <span class="ctag teal-tag">Design</span>
+            <span class="ctag">Figma</span>
+            <span class="ctag">UX</span>
+          </div>
+          <div class="card-info">
+            <span>📍 Remote</span>
+            <span>⏳ 4 months</span>
+            <span>💰 ₹70,000/mo</span>
+          </div>
+          <div class="card-footer">
+            <span class="dl-pill amber-pill">Apr 15 · <span class="dl-live" id="dp-i4"></span></span>
+            <button class="apply-btn" onclick="openApply('Meta Design Intern')">Apply →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="opp-card" data-type="internship" data-domain="finance" data-id="i5">
+        <div class="card-head">
+          <div class="co-logo" style="background:#00B9AE">D</div>
+          <div>
+            <div class="co-name">Deloitte</div>
+            <span class="type-tag intern-tag">Internship</span>
+          </div>
+          <button class="save-btn" onclick="toggleSave(this,'i5','Deloitte — Finance Intern')">🔖</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&q=70" class="card-img" alt="Deloitte" loading="lazy"/>
+        <div class="card-body">
+          <h3>Finance & Analytics Intern</h3>
+          <div class="card-tags">
+            <span class="ctag sky-tag">Finance</span>
+            <span class="ctag">Excel</span>
+            <span class="ctag">Power BI</span>
+          </div>
+          <div class="card-info">
+            <span>📍 Mumbai/Delhi</span>
+            <span>⏳ 6 months</span>
+            <span>💰 ₹55,000/mo</span>
+          </div>
+          <div class="card-footer">
+            <span class="dl-pill green-pill">May 10 · <span class="dl-live" id="dp-i5"></span></span>
+            <button class="apply-btn" onclick="openApply('Deloitte Finance Intern')">Apply →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="opp-card" data-type="internship" data-domain="ai" data-id="i6">
+        <div class="card-head">
+          <div class="co-logo" style="background:#7B2FBE">I</div>
+          <div>
+            <div class="co-name">IBM</div>
+            <span class="type-tag intern-tag">Internship</span>
+          </div>
+          <button class="save-btn" onclick="toggleSave(this,'i6','IBM — Data Science Intern')">🔖</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=400&q=70" class="card-img" alt="IBM" loading="lazy"/>
+        <div class="card-body">
+          <h3>Data Science Intern</h3>
+          <div class="card-tags">
+            <span class="ctag indigo-tag">AI/ML</span>
+            <span class="ctag">Python</span>
+            <span class="ctag">TensorFlow</span>
+          </div>
+          <div class="card-info">
+            <span>📍 Pune/Remote</span>
+            <span>⏳ 4 months</span>
+            <span>💰 ₹65,000/mo</span>
+          </div>
+          <div class="card-footer">
+            <span class="dl-pill amber-pill">Apr 28 · <span class="dl-live" id="dp-i6"></span></span>
+            <button class="apply-btn" onclick="openApply('IBM Data Science Intern')">Apply →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ HACKATHONS ══════ -->
+<section class="section" id="hackathons">
+  <div class="container">
+    <div class="sec-top">
+      <div>
+        <div class="sec-tag">⚡ Hackathons</div>
+        <h2>Active <span class="gold">Hackathons</span></h2>
+        <p>Compete, build and win. National and international hackathons open now.</p>
+      </div>
+      <div class="filter-btns" id="hackFilter">
+        <button class="fbtn active" onclick="filterCards('hackathon','all',this)">All</button>
+        <button class="fbtn" onclick="filterCards('hackathon','national',this)">National</button>
+        <button class="fbtn" onclick="filterCards('hackathon','global',this)">Global</button>
+        <button class="fbtn" onclick="filterCards('hackathon','college',this)">CU Internal</button>
+      </div>
+    </div>
+
+    <div class="hack-list" id="hackGrid">
+
+      <div class="hack-card" data-type="hackathon" data-domain="national" data-id="h1">
+        <div class="hack-img-wrap">
+          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=70" alt="SIH" loading="lazy"/>
+          <span class="hack-prize">₹10 Lakh Prize</span>
+          <span class="hack-level">🇮🇳 National</span>
+        </div>
+        <div class="hack-body">
+          <div class="hack-top">
+            <div class="co-logo sm" style="background:#FF6B35">SIH</div>
+            <div>
+              <h3>Smart India Hackathon 2026</h3>
+              <span class="co-name">Ministry of Education, Govt. of India</span>
+            </div>
+            <button class="save-btn" onclick="toggleSave(this,'h1','Smart India Hackathon 2026')">🔖</button>
+          </div>
+          <p>India's biggest hackathon. Solve real government problems. 5 lakh+ students from 8,000+ colleges nationwide.</p>
+          <div class="hack-meta">
+            <span>📅 Apr 20–22, 2026</span>
+            <span>👥 Team of 6</span>
+            <span>💻 AI/ML · IoT · Blockchain · Cyber</span>
+          </div>
+          <div class="hack-footer">
+            <span class="dl-pill red-pill">Apr 20 · <span class="dl-live" id="dp-h1"></span></span>
+            <button class="apply-btn" onclick="openApply('Smart India Hackathon 2026')">Register →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hack-card" data-type="hackathon" data-domain="national" data-id="h2">
+        <div class="hack-img-wrap">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=70" alt="Flipkart" loading="lazy"/>
+          <span class="hack-prize">₹5 Lakh Prize</span>
+          <span class="hack-level">💼 Corporate</span>
+        </div>
+        <div class="hack-body">
+          <div class="hack-top">
+            <div class="co-logo sm" style="background:#047BD5">F</div>
+            <div>
+              <h3>Flipkart GRID 7.0</h3>
+              <span class="co-name">Flipkart</span>
+            </div>
+            <button class="save-btn" onclick="toggleSave(this,'h2','Flipkart GRID 7.0')">🔖</button>
+          </div>
+          <p>E-commerce tech challenge. Build innovative solutions for supply chain, robotics, and personalization.</p>
+          <div class="hack-meta">
+            <span>📅 Apr 10 – May 5, 2026</span>
+            <span>👥 Team of 3</span>
+            <span>💻 ML · Robotics · Data</span>
+          </div>
+          <div class="hack-footer">
+            <span class="dl-pill amber-pill">Apr 10 · <span class="dl-live" id="dp-h2"></span></span>
+            <button class="apply-btn" onclick="openApply('Flipkart GRID 7.0')">Register →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hack-card" data-type="hackathon" data-domain="college" data-id="h3">
+        <div class="hack-img-wrap">
+          <img src="cu.jpg" alt="CU TechThon" loading="lazy"/>
+          <span class="hack-prize">₹2 Lakh Prize</span>
+          <span class="hack-level">🏫 CU Internal</span>
+        </div>
+        <div class="hack-body">
+          <div class="hack-top">
+            <div class="co-logo sm" style="background:#6366F1">CU</div>
+            <div>
+              <h3>CU TechThon 2026</h3>
+              <span class="co-name">Chandigarh University</span>
+            </div>
+            <button class="save-btn" onclick="toggleSave(this,'h3','CU TechThon 2026')">🔖</button>
+          </div>
+          <p>CU's flagship 48-hour hackathon. Industry mentors from Google & Microsoft. Open to all CU students.</p>
+          <div class="hack-meta">
+            <span>📅 Apr 18–20, 2026</span>
+            <span>👥 Team of 4</span>
+            <span>💻 AI · Web3 · Open Theme</span>
+          </div>
+          <div class="hack-footer">
+            <span class="dl-pill green-pill">Apr 18 · <span class="dl-live" id="dp-h3"></span></span>
+            <button class="apply-btn" onclick="openApply('CU TechThon 2026')">Register →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hack-card" data-type="hackathon" data-domain="global" data-id="h4">
+        <div class="hack-img-wrap">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=70" alt="GSoC" loading="lazy"/>
+          <span class="hack-prize">$1,500 Stipend</span>
+          <span class="hack-level">🌍 Global</span>
+        </div>
+        <div class="hack-body">
+          <div class="hack-top">
+            <div class="co-logo sm" style="background:#4285F4">G</div>
+            <div>
+              <h3>Google Summer of Code 2026</h3>
+              <span class="co-name">Google Open Source</span>
+            </div>
+            <button class="save-btn" onclick="toggleSave(this,'h4','Google Summer of Code 2026')">🔖</button>
+          </div>
+          <p>Contribute to open-source projects with Google mentorship. Stipend + certificate + global recognition.</p>
+          <div class="hack-meta">
+            <span>📅 May – Aug 2026</span>
+            <span>👤 Individual</span>
+            <span>💻 Open Source · Any Stack</span>
+          </div>
+          <div class="hack-footer">
+            <span class="dl-pill green-pill">May 1 · <span class="dl-live" id="dp-h4"></span></span>
+            <button class="apply-btn" onclick="openApply('Google Summer of Code 2026')">Apply →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TECH EVENTS ══════ -->
+<section class="section bg2" id="events">
+  <div class="container">
+    <div class="sec-top">
+      <div>
+        <div class="sec-tag">📅 Tech Events</div>
+        <h2>Events <span class="gold">Calendar</span></h2>
+        <p>Workshops, webinars, bootcamps and conferences at CU and online.</p>
+      </div>
+    </div>
+
+    <div class="events-grid" id="eventsGrid">
+
+      <div class="event-card" data-type="event" data-domain="tech" data-id="e1">
+        <div class="event-img-wrap">
+          <img src="https://images.unsplash.com/photo-1591696205602-2f950c417cb9?w=500&q=70" alt="Cloud" loading="lazy"/>
+          <span class="event-date-badge">Mar 28</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tags">
+            <span class="etag workshop-tag">Workshop</span>
+            <span class="etag free-tag">Free</span>
+          </div>
+          <h3>Google Cloud Study Jam</h3>
+          <p>Hands-on GCP workshop — Cloud Run, BigQuery & Vertex AI from Google-certified trainers.</p>
+          <div class="event-meta">
+            <span>📍 Innovation Hub, Block-14</span>
+            <span>⏰ 10AM – 4PM</span>
+            <span>👥 120 Seats</span>
+          </div>
+          <div class="event-footer">
+            <span class="dl-pill green-pill"><span class="dl-live" id="dp-e1"></span></span>
+            <div>
+              <button class="save-btn" onclick="toggleSave(this,'e1','Google Cloud Study Jam')">🔖</button>
+              <button class="apply-btn" onclick="openApply('Google Cloud Study Jam')">Register →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card" data-type="event" data-domain="ai" data-id="e2">
+        <div class="event-img-wrap">
+          <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=500&q=70" alt="AI" loading="lazy"/>
+          <span class="event-date-badge">Apr 5</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tags">
+            <span class="etag webinar-tag">Webinar</span>
+            <span class="etag free-tag">Free</span>
+          </div>
+          <h3>AI & LLMs: Zero to Production</h3>
+          <p>Build production LLM apps with Gemini, LangChain & RAG. Hosted by ex-OpenAI engineer.</p>
+          <div class="event-meta">
+            <span>🌐 Online (Zoom)</span>
+            <span>⏰ 7PM – 9PM</span>
+            <span>👥 Unlimited</span>
+          </div>
+          <div class="event-footer">
+            <span class="dl-pill amber-pill"><span class="dl-live" id="dp-e2"></span></span>
+            <div>
+              <button class="save-btn" onclick="toggleSave(this,'e2','AI & LLMs Webinar')">🔖</button>
+              <button class="apply-btn" onclick="openApply('AI LLMs Webinar')">Join →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card" data-type="event" data-domain="tech" data-id="e3">
+        <div class="event-img-wrap">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&q=70" alt="Summit" loading="lazy"/>
+          <span class="event-date-badge">Apr 12</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tags">
+            <span class="etag conf-tag">Conference</span>
+            <span class="etag paid-tag">₹499</span>
+          </div>
+          <h3>CU TechSummit 2026</h3>
+          <p>Speakers from Google, Microsoft, Infosys & top startups. Networking + workshops at CU campus.</p>
+          <div class="event-meta">
+            <span>📍 CU Auditorium</span>
+            <span>⏰ 9AM – 6PM</span>
+            <span>👥 500 Seats</span>
+          </div>
+          <div class="event-footer">
+            <span class="dl-pill amber-pill"><span class="dl-live" id="dp-e3"></span></span>
+            <div>
+              <button class="save-btn" onclick="toggleSave(this,'e3','CU TechSummit 2026')">🔖</button>
+              <button class="apply-btn" onclick="openApply('CU TechSummit 2026')">Book Seat →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card" data-type="event" data-domain="tech" data-id="e4">
+        <div class="event-img-wrap">
+          <img src="https://images.unsplash.com/photo-1509966756634-9c23dd6e6815?w=500&q=70" alt="Bootcamp" loading="lazy"/>
+          <span class="event-date-badge">Apr 22</span>
+        </div>
+        <div class="event-body">
+          <div class="event-tags">
+            <span class="etag workshop-tag">Bootcamp</span>
+            <span class="etag free-tag">Free for CU</span>
+          </div>
+          <h3>Full Stack Dev Bootcamp — 3 Days</h3>
+          <p>Intensive 3-day bootcamp: React, Node.js, MongoDB & deployment. Certificate provided.</p>
+          <div class="event-meta">
+            <span>📍 CU Lab, Block-7</span>
+            <span>⏰ 9AM – 5PM × 3 Days</span>
+            <span>👥 60 Seats</span>
+          </div>
+          <div class="event-footer">
+            <span class="dl-pill green-pill"><span class="dl-live" id="dp-e4"></span></span>
+            <div>
+              <button class="save-btn" onclick="toggleSave(this,'e4','Full Stack Bootcamp')">🔖</button>
+              <button class="apply-btn" onclick="openApply('Full Stack Bootcamp')">Register →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SAVED ══════ -->
+<section class="section" id="saved">
+  <div class="container">
+    <div class="sec-top">
+      <div>
+        <div class="sec-tag">🔖 Saved</div>
+        <h2>Your <span class="gold">Saved</span> Opportunities</h2>
+        <p>Everything you've bookmarked in one place.</p>
+      </div>
+    </div>
+    <div id="savedWrap">
+      <div class="empty-box" id="emptyBox">
+        <div style="font-size:3rem">🔖</div>
+        <h3>No saved items yet</h3>
+        <p>Click 🔖 on any card to save it here.</p>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ APPLY MODAL ══════ -->
+<div class="modal-backdrop" id="applyBg" onclick="closeApply()"></div>
+<div class="modal-box" id="applyBox">
+  <div class="modal-head">
+    <h3 id="applyTitle">Apply</h3>
+    <button onclick="closeApply()">✕</button>
+  </div>
+  <div class="modal-body">
+    <input type="text"   id="aName"   placeholder="Full Name *"/>
+    <input type="email"  id="aEmail"  placeholder="Email Address *"/>
+    <input type="tel"    id="aPhone"  placeholder="Phone Number *"/>
+    <input type="text"   id="aRoll"   placeholder="CU Roll Number *"/>
+    <select id="aBranch">
+      <option value="">Select Branch *</option>
+      <option>B.Tech CSE</option><option>B.Tech AI/ML</option>
+      <option>B.Tech ECE</option><option>B.Tech ME</option>
+      <option>BBA / MBA</option><option>B.Sc</option><option>Other</option>
+    </select>
+    <select id="aYear">
+      <option value="">Year of Study *</option>
+      <option>1st Year</option><option>2nd Year</option>
+      <option>3rd Year</option><option>4th Year</option><option>PG / PhD</option>
+    </select>
+    <textarea id="aWhy" rows="3" placeholder="Why are you interested? (optional)"></textarea>
+    <button class="btn-gold full-btn" onclick="submitApply()">Submit Application →</button>
+  </div>
+</div>
+
+<!-- ══════ AI ADVISOR PANEL ══════ -->
+<div class="ai-overlay" id="aiOverlay" onclick="closeAI()"></div>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-head">
+    <div class="ai-head-left">
+      <div class="ai-avatar">🤖</div>
+      <div>
+        <strong>CU AI Career Advisor</strong>
+        <span>Powered by Google Gemini</span>
+      </div>
+    </div>
+    <button onclick="closeAI()">✕</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs">
+    <div class="ai-msg bot">
+      <div class="ai-bubble">
+        👋 Hi! I'm your <strong>CU AI Career Advisor</strong>.<br/><br/>
+        Ask me about internships, hackathons, resume tips, or career guidance for CU students!
+      </div>
+    </div>
+    <div class="ai-chips" id="aiChips">
+      <button onclick="aiQuick('Best internships for 2nd year CSE student?')">Best internships for CSE</button>
+      <button onclick="aiQuick('How to prepare for Smart India Hackathon?')">SIH preparation tips</button>
+      <button onclick="aiQuick('Help me write a resume for tech internship')">Resume writing help</button>
+      <button onclick="aiQuick('What skills needed for AI/ML internship?')">AI/ML skills roadmap</button>
+    </div>
+  </div>
+  <div class="ai-input-row">
+    <input type="text" id="aiInput" placeholder="Ask anything about opportunities..."
+           onkeydown="if(event.key==='Enter') sendAI()"/>
+    <button class="ai-send" id="aiSendBtn" onclick="sendAI()">➤</button>
+  </div>
+  <div class="ai-note">Add Gemini key in <code>app.py</code> to enable AI responses</div>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fabBtn" onclick="openAI()">🤖</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-img-wrap">
+    <img src="cu.jpg" alt="CU Campus" loading="lazy"
+         onerror="this.parentElement.style.background='linear-gradient(135deg,#1a0a00,#090915)'"/>
+    <div class="footer-overlay"></div>
+    <div class="footer-text">
+      <h2>Chandigarh University</h2>
+      <p>NH-5, Gharuan, Mohali, Punjab – 140413 &nbsp;|&nbsp; +91-160-3051003 &nbsp;|&nbsp; info@cumail.in</p>
+      <p style="margin-top:6px;opacity:0.5;font-size:0.8rem">NAAC A+ · NIRF #26 · QS Ranked · 98% Placement · 34,000+ Students</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CU OpportunityHub · Chandigarh University · AI by Google Gemini</span>
+    <div>
+      <a href="#internships">Internships</a>
+      <a href="#hackathons">Hackathons</a>
+      <a href="#events">Events</a>
+      <a href="#tracker">Deadlines</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
